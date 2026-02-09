@@ -82,8 +82,15 @@ Conversion formula used: °F = (°C × 1.8) + 32
 
 ### Cache strategy (Caffeine)
 External provider calls are the slowest part of the request.
-Caffeine was chosen because it’s fast, lightweight, and integrates well with Spring Cache. 
 The cache is bounded and uses a TTL to avoid unbounded memory growth.
+- Cache provider: **Caffeine**
+- TTL: **15 minutes**
+- Max entries: **5,000**
+- Cache name: `weatherByZipCode`
+
+The API response includes:
+- `fromCache`: `true|false`
+- `cachedAt`: timestamp in UTC (`Instant`)
 
 ### HTTP error mapping
 - **404** when a zipcode cannot be resolved in the geocoding provider
@@ -98,19 +105,6 @@ The code follows separation of concerns:
 - **Mapper**: provider DTO → API model
 - **Repository**: cache storage wrapper
 - **Support**: pure utilities (normalization, conversion)
-
----
-
-## Cache
-
-- Cache provider: **Caffeine**
-- TTL: **15 minutes**
-- Max entries: **5,000**
-- Cache name: `weatherByZipCode`
-
-The API response includes:
-- `fromCache`: `true|false`
-- `cachedAt`: timestamp in UTC (`Instant`)
 
 ---
 
@@ -129,3 +123,16 @@ curl "http://localhost:8080/weather-forecast?zipcode=15000-000"
 
 # US
 curl "http://localhost:8080/weather-forecast?zipcode=90210&country=US"
+```
+
+---
+## Next Steps
+**Provider flexibility**
+- Support multiple geocoding providers (fallback strategy) for better CEP coverage in Brazil.
+
+**Rounding/formatting for temperatures**
+- Round Fahrenheit values to a fixed number of decimals to avoid long floating-point tails.
+
+**Make cache configuration configurable**
+- Move TTL and max entries to `application` (`@ConfigurationProperties`) so it can be tuned without code changes.
+   
