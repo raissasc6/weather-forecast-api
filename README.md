@@ -69,6 +69,9 @@ Daily forecasts are returned as parallel arrays (time, max, min) that must be al
 ---
 
 ## Decisions
+### Project Bootstrap
+This project was initially generated using **Spring Initializr** because it is the most practical way to quickly bootstrap a Spring Boot application with the required dependencies.
+
 ###  Providers (No API Keys)
 The application uses two free providers **without API keys**:
 1) **Zippopotam api for geocoding**: zipcode → latitude/longitude.
